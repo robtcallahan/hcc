@@ -1,0 +1,69 @@
+{
+  "layout": {
+    "columns": 12,
+    "rows": 8,
+    "gap": 12
+  },
+  "widgets": [
+    {
+      "id": "clock",
+      "type": "clock",
+      "title": "Clock",
+      "enabled": true,
+      "column": 1,
+      "row": 1,
+      "width": 4,
+      "height": 2
+    },
+    {
+      "id": "weather",
+      "type": "weather",
+      "title": "Weather",
+      "enabled": true,
+      "column": 5,
+      "row": 1,
+      "width": 4,
+      "height": 2
+    },
+    {
+      "id": "stocks",
+      "type": "stocks",
+      "title": "Stocks",
+      "enabled": true,
+      "column": 9,
+      "row": 1,
+      "width": 4,
+      "height": 2
+    },
+    {
+      "id": "garden",
+      "type": "garden",
+      "title": "Garden",
+      "enabled": true,
+      "column": 1,
+      "row": 3,
+      "width": 7,
+      "height": 4
+    },
+    {
+      "id": "calendar",
+      "type": "calendar",
+      "title": "Calendar",
+      "enabled": true,
+      "column": 8,
+      "row": 3,
+      "width": 5,
+      "height": 4
+    },
+    {
+      "id": "news",
+      "type": "news",
+      "title": "News",
+      "enabled": true,
+      "column": 1,
+      "row": 7,
+      "width": 12,
+      "height": 2
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+const registry = new Map([
+    ["clock", () => import("../widgets/clock.js")]
+]);
+
+export async function mountWidget(element, config) {
+    const loader = registry.get(config.type);
+
+    if (!loader) {
+        return null;
+    }
+
+    const module = await loader();
+
+    return module.mount(element, config);
+}

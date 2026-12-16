@@ -1,0 +1,27 @@
+:root {
+    --color-background: #10141c;
+    --color-surface: #1c2533;
+    --color-border: #303c4d;
+    --color-text: #e6edf3;
+    --color-text-muted: #94a3b8;
+    --color-accent: #60a5fa;
+
+    --widget-radius: 8px;
+    --widget-padding: 16px;
+    --dashboard-gap: 12px;
+
+    --font-family: system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--color-background);
+    color: var(--color-text);
+    font-family: var(--font-family);
+}

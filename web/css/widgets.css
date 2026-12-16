@@ -1,0 +1,11 @@
+.widget[data-type="clock"] {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.clock-display {
+    font-size: 3rem;
+    font-weight: 300;
+    font-variant-numeric: tabular-nums;
+}

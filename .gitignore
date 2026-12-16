@@ -1,0 +1,26 @@
+# IDE files
+/.idea/
+
+# macOS metadata
+.DS_Store
+
+# Compiled binaries
+/hcc
+/bin/
+/dist/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Local configuration
+/config/local.json
+/config/secrets.json
+
+# Logs
+*.log
+
+# Go test artifacts
+*.test
+coverage.out

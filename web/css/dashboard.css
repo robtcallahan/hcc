@@ -1,0 +1,16 @@
+.dashboard {
+    display: grid;
+    padding: var(--dashboard-gap);
+    height: 100dvh;
+}
+
+.widget {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--widget-radius);
+    padding: var(--widget-padding);
+
+    min-width: 0;
+    min-height: 0;
+    overflow: auto;
+}
