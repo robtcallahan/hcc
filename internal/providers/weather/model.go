@@ -3,44 +3,46 @@ package weather
 import "time"
 
 type Forecast struct {
-	Timezone string
-	Location Location
-	Current  *CurrentConditions
-	Hourly   []HourlyForecast
-	Daily    []DailyForecast
-	Warnings []string
+	Timezone  string             `json:"timezone"`
+	Location  Location           `json:"location"`
+	Warnings  []string           `json:"warnings"`
+	Stale     bool               `json:"stale"`
+	FetchedAt time.Time          `json:"fetched_at"`
+	Current   *CurrentConditions `json:"current"`
+	Hourly    []HourlyForecast   `json:"hourly"`
+	Daily     []DailyForecast    `json:"daily"`
 }
 
 type Location struct {
-	Latitude  float64
-	Longitude float64
+	Latitude  float64 `json:"latitude"`
+	Longitude float64 `json:"longitude"`
 }
 
 type CurrentConditions struct {
-	Time             time.Time
-	Temperature      *float64
-	RelativeHumidity *int
-	WeatherCondition *Condition
-	WindSpeed        *float64
-	WindDirection    *int
-	TimeOfDay        *TimeOfDay
+	Time             time.Time  `json:"time"`
+	Temperature      *float64   `json:"temperature"`
+	RelativeHumidity *int       `json:"relative_humidity"`
+	WeatherCondition *Condition `json:"weather_condition"`
+	WindSpeed        *float64   `json:"wind_speed"`
+	WindDirection    *int       `json:"wind_direction"`
+	TimeOfDay        *TimeOfDay `json:"time_of_day"`
 }
 
 type DailyForecast struct {
-	Date                      time.Time
-	HighTemperature           *float64
-	LowTemperature            *float64
-	WeatherCondition          *Condition
-	Sunrise                   *time.Time
-	Sunset                    *time.Time
-	PrecipitationAccumulation *float64
+	Date                      time.Time  `json:"date"`
+	HighTemperature           *float64   `json:"high_temperature"`
+	LowTemperature            *float64   `json:"low_temperature"`
+	WeatherCondition          *Condition `json:"weather_condition"`
+	Sunrise                   *time.Time `json:"sunrise"`
+	Sunset                    *time.Time `json:"sunset"`
+	PrecipitationAccumulation *float64   `json:"precipitation_accumulation"`
 }
 
 type HourlyForecast struct {
-	Time                      time.Time
-	Temperature               *float64
-	PrecipitationProbability  *int
-	PrecipitationAccumulation *float64
+	Time                      time.Time `json:"time"`
+	Temperature               *float64  `json:"temperature"`
+	PrecipitationProbability  *int      `json:"precipitation_probability"`
+	PrecipitationAccumulation *float64  `json:"precipitation_accumulation"`
 }
 
 type TimeOfDay string

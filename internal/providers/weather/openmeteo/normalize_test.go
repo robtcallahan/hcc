@@ -9,15 +9,15 @@ import (
 
 func TestNormalizeResponse(t *testing.T) {
 	resp := loadResponse(t)
-	got, warn, err := normalizeResponse(resp)
+	got, err := normalizeResponse(resp)
 	if err != nil {
 		t.Fatalf("normalizeResponse: %v", err)
 	}
 	if got == nil {
 		t.Fatalf("normalizeResponse returned nil")
 	}
-	if len(warn) > 0 {
-		t.Fatalf("normalizeResponse warnings: %v", warn)
+	if len(got.Warnings) > 0 {
+		t.Fatalf("normalizeResponse got.Warningsings: %v", got.Warnings)
 	}
 
 	if got.Timezone != "America/New_York" {
@@ -40,21 +40,21 @@ func TestNormalizeResponse(t *testing.T) {
 		t.Errorf("len(Hourly) = %v; want %v", len(got.Hourly), 7*24)
 	}
 	if len(got.Warnings) != 0 {
-		t.Errorf("len(Warnings) = %v; want %v", len(got.Warnings), 0)
+		t.Errorf("len(got.Warningsings) = %v; want %v", len(got.Warnings), 0)
 	}
 }
 
 func TestNormalizeCurrent(t *testing.T) {
 	resp := loadResponse(t)
-	got, warn, err := normalizeResponse(resp)
+	got, err := normalizeResponse(resp)
 	if err != nil {
 		t.Fatalf("normalizeResponse: %v", err)
 	}
 	if got == nil {
 		t.Fatalf("normalizeResponse returned nil")
 	}
-	if len(warn) > 0 {
-		t.Fatalf("normalizeResponse warnings: %v", warn)
+	if len(got.Warnings) > 0 {
+		t.Fatalf("normalizeResponse got.Warningsings: %v", got.Warnings)
 	}
 
 	tz, err := time.LoadLocation("America/New_York")
@@ -84,15 +84,15 @@ func TestNormalizeCurrent(t *testing.T) {
 
 func TestNormalizeDaily(t *testing.T) {
 	resp := loadResponse(t)
-	got, warn, err := normalizeResponse(resp)
+	got, err := normalizeResponse(resp)
 	if err != nil {
 		t.Fatalf("normalizeResponse: %v", err)
 	}
 	if got == nil {
 		t.Fatalf("normalizeResponse returned nil")
 	}
-	if len(warn) > 0 {
-		t.Fatalf("normalizeResponse warnings: %v", warn)
+	if len(got.Warnings) > 0 {
+		t.Fatalf("normalizeResponse got.Warningsings: %v", got.Warnings)
 	}
 
 	tz, err := time.LoadLocation("America/New_York")
@@ -167,15 +167,15 @@ func TestNormalizeDaily(t *testing.T) {
 
 func TestNormalizeHourly(t *testing.T) {
 	resp := loadResponse(t)
-	got, warn, err := normalizeResponse(resp)
+	got, err := normalizeResponse(resp)
 	if err != nil {
 		t.Fatalf("normalizeResponse: %v", err)
 	}
 	if got == nil {
 		t.Fatalf("normalizeResponse returned nil")
 	}
-	if len(warn) > 0 {
-		t.Fatalf("normalizeResponse warnings: %v", warn)
+	if len(got.Warnings) > 0 {
+		t.Fatalf("normalizeResponse got.Warningsings: %v", got.Warnings)
 	}
 
 	tz, err := time.LoadLocation("America/New_York")
@@ -249,16 +249,13 @@ func TestNormalizeInvalidCurrentTime(t *testing.T) {
 
 	resp.Current.Time = "2026-12-16T01:"
 
-	got, warn, err := normalizeResponse(resp)
+	got, err := normalizeResponse(resp)
 
 	if err == nil {
-		t.Error("Expected error for invalid current time")
+		t.Fatal("Expected error for invalid current time")
 	}
 	if got != nil {
-		t.Error("Expected a nil forecast")
-	}
-	if len(warn) != 0 {
-		t.Errorf("len(warn) = %v; want %v", len(warn), 0)
+		t.Errorf("Expected a nil forecast")
 	}
 }
 
@@ -267,7 +264,7 @@ func TestNormalizeInvalidHourlyTime(t *testing.T) {
 
 	resp.Hourly.Time[1] = "2026-12-16T01:"
 
-	got, warn, err := normalizeResponse(resp)
+	got, err := normalizeResponse(resp)
 
 	if err != nil {
 		t.Errorf("Expected no error for invalid hourly time: %v", err)
@@ -281,9 +278,9 @@ func TestNormalizeInvalidHourlyTime(t *testing.T) {
 	if *got.Hourly[1].Temperature != 36.8 {
 		t.Errorf("Hourly[1].Temperature = %v; want %v", *got.Hourly[1].Temperature, 36.8)
 	}
-	if len(warn) != 1 {
-		t.Errorf("len(warn) = %v; want %v", len(warn), 1)
-		t.Logf("warn = %v", warn)
+	if len(got.Warnings) != 1 {
+		t.Errorf("len(got.Warnings) = %v; want %v", len(got.Warnings), 1)
+		t.Logf("got.Warnings = %v", got.Warnings)
 		t.Logf("got.Warnings = %v", got.Warnings)
 	}
 }
@@ -350,7 +347,7 @@ func TestNormalizeInvalidTimezone(t *testing.T) {
 
 	resp.Timezone = "Invalid/Timezone"
 
-	got, _, err := normalizeResponse(resp)
+	got, err := normalizeResponse(resp)
 
 	if err == nil {
 		t.Error("Expected error for invalid timezone")
@@ -367,7 +364,7 @@ func TestNormalizeMismatchedHourlyLengths(t *testing.T) {
 	resp.Hourly.Temperature2m =
 		resp.Hourly.Temperature2m[:10]
 
-	got, _, err := normalizeResponse(resp)
+	got, err := normalizeResponse(resp)
 
 	if err == nil {
 		t.Error("Expected error for mismatched hourly array lengths")

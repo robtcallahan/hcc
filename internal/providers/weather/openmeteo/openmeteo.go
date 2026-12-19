@@ -8,9 +8,13 @@ import (
 	"net/url"
 	"strconv"
 	"time"
+
+	"github.com/robtcallahan/hcc/internal/providers/weather"
 )
 
 const forecastURL = "https://api.open-meteo.com/v1/forecast"
+
+var _ weather.Provider = (*Provider)(nil)
 
 type Provider struct {
 	client   *http.Client
@@ -24,6 +28,15 @@ func New() *Provider {
 		},
 		endpoint: forecastURL,
 	}
+}
+
+func (p *Provider) GetWeather(ctx context.Context, lat, lon float64) (*weather.Forecast, error) {
+	resp, err := p.fetch(ctx, lat, lon)
+	if err != nil {
+		return nil, err
+	}
+
+	return normalizeResponse(resp)
 }
 
 func (p *Provider) buildURL(latitude, longitude float64) (string, error) {
@@ -52,10 +65,7 @@ func (p *Provider) buildURL(latitude, longitude float64) (string, error) {
 	return u.String(), nil
 }
 
-func (p *Provider) fetch(
-	ctx context.Context,
-	latitude, longitude float64,
-) (response, error) {
+func (p *Provider) fetch(ctx context.Context, latitude, longitude float64) (response, error) {
 	var result response
 
 	endpoint, err := p.buildURL(latitude, longitude)

@@ -7,12 +7,12 @@ import (
 	"github.com/robtcallahan/hcc/internal/providers/weather"
 )
 
-func normalizeResponse(raw response) (*weather.Forecast, []string, error) {
+func normalizeResponse(raw response) (*weather.Forecast, error) {
 	var warnings []string
 
 	tz, err := time.LoadLocation(raw.Timezone)
 	if err != nil {
-		return nil, warnings, fmt.Errorf("load timezone: %w", err)
+		return nil, fmt.Errorf("load timezone: %w", err)
 	}
 	forecast := &weather.Forecast{
 		Timezone: raw.Timezone,
@@ -25,26 +25,26 @@ func normalizeResponse(raw response) (*weather.Forecast, []string, error) {
 	normCurrent, warn, err := normalizeCurrent(raw.Current, tz)
 	warnings = append(warnings, warn...)
 	if err != nil {
-		return nil, warnings, fmt.Errorf("normalizeCurrent: %w", err)
+		return nil, fmt.Errorf("normalizeCurrent: %w", err)
 	}
 	forecast.Current = normCurrent
 
 	normHourly, warn, err := normalizeHourly(raw.Hourly, tz)
 	warnings = append(warnings, warn...)
 	if err != nil {
-		return nil, warnings, fmt.Errorf("normalizeHourly: %w", err)
+		return nil, fmt.Errorf("normalizeHourly: %w", err)
 	}
 	forecast.Hourly = normHourly
 
 	normDaily, warn, err := normalizeDaily(raw.Daily, tz)
 	warnings = append(warnings, warn...)
 	if err != nil {
-		return nil, warnings, fmt.Errorf("normalizeDaily: %w", err)
+		return nil, fmt.Errorf("normalizeDaily: %w", err)
 	}
 	forecast.Daily = normDaily
 
 	forecast.Warnings = warnings
-	return forecast, warnings, nil
+	return forecast, nil
 }
 
 func normalizeCurrent(raw current, tz *time.Location) (*weather.CurrentConditions, []string, error) {

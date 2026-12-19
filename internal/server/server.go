@@ -2,9 +2,15 @@ package server
 
 import (
 	"net/http"
+
+	"github.com/robtcallahan/hcc/internal/providers/weather"
 )
 
-func New() http.Handler {
+type Dependencies struct {
+	Weather *weather.Service
+}
+
+func New(deps Dependencies) http.Handler {
 	mux := http.NewServeMux()
 
 	mux.Handle("/", http.FileServer(http.Dir("web")))
@@ -16,6 +22,8 @@ func New() http.Handler {
 		w.Header().Set("Content-Type", "application/json")
 		http.ServeFile(w, r, "config/dashboard.json")
 	})
+
+	mux.HandleFunc("GET /api/weather", weatherHandler(deps.Weather))
 
 	return mux
 }
