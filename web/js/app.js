@@ -1,5 +1,5 @@
 import { renderLayout } from "./core/layout.js";
-import { mountWidget } from "./core/registry.js";
+import { mount } from "./core/manager.js";
 
 async function init() {
     const container = document.getElementById("dashboard");
@@ -22,7 +22,7 @@ async function init() {
 
             const element = document.getElementById(widget.id);
 
-            await mountWidget(element, widget);
+            await mount(element, widget);
         }
     } catch (error) {
         console.error("Dashboard initialization failed:", error);

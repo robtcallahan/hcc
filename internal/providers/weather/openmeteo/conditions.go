@@ -1,0 +1,35 @@
+package openmeteo
+
+import "github.com/robtcallahan/hcc/internal/providers/weather"
+
+var conditions = map[int]weather.Condition{
+	0:  weather.ConditionClearSky,
+	1:  weather.ConditionMainlyClear,
+	2:  weather.ConditionPartlyCloudy,
+	3:  weather.ConditionOvercast,
+	45: weather.ConditionFog,
+	48: weather.ConditionDepositingRimeFog,
+	51: weather.ConditionLightDrizzle,
+	53: weather.ConditionModerateDrizzle,
+	55: weather.ConditionDenseDrizzle,
+	56: weather.ConditionLightFreezingDrizzle,
+	57: weather.ConditionDenseFreezingDrizzle,
+	61: weather.ConditionSlightRain,
+	63: weather.ConditionModerateRain,
+	65: weather.ConditionHeavyRain,
+	66: weather.ConditionLightFreezingRain,
+	67: weather.ConditionHeavyFreezingRain,
+	71: weather.ConditionSlightSnowfall,
+	73: weather.ConditionModerateSnowfall,
+	75: weather.ConditionHeavySnowfall,
+	77: weather.ConditionSnowGrains,
+	80: weather.ConditionSlightRainShowers,
+	81: weather.ConditionModerateRainShowers,
+	82: weather.ConditionViolentRainShowers,
+	85: weather.ConditionSlightSnowShowers,
+	86: weather.ConditionHeavySnowShowers,
+	95: weather.ConditionThunderstorm,
+	96: weather.ConditionThunderstormWithSlightHail,
+	97: weather.ConditionHeavyThunderstorm,
+	99: weather.ConditionThunderstormWithHeavyHail,
+}
