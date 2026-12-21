@@ -4,6 +4,13 @@
     "rows": 8,
     "gap": 12
   },
+  "sources": {
+    "weather": {
+      "latitude": 39.18,
+      "longitude": -78.16,
+      "refreshInterval": 60000
+    }
+  },
   "widgets": [
     {
       "id": "clock",
@@ -19,8 +26,20 @@
       "id": "weather",
       "type": "weather",
       "title": "Weather",
+      "locationName": "Winchester",
       "enabled": true,
       "column": 5,
+      "row": 1,
+      "width": 4,
+      "height": 2
+    },
+    {
+      "id": "weather-daily",
+      "type": "weather-daily",
+      "title": "7-Day Forecast",
+      "locationName": "Winchester",
+      "enabled": true,
+      "column": 9,
       "row": 1,
       "width": 4,
       "height": 2
@@ -29,7 +48,7 @@
       "id": "stocks",
       "type": "stocks",
       "title": "Stocks",
-      "enabled": true,
+      "enabled": false,
       "column": 9,
       "row": 1,
       "width": 4,

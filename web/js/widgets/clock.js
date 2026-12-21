@@ -2,7 +2,6 @@ export function mount(element, config) {
     const display = document.createElement("div");
 
     display.className = "clock-display";
-
     element.replaceChildren(display);
 
     function update() {

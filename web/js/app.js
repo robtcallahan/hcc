@@ -1,5 +1,6 @@
 import { renderLayout } from "./core/layout.js";
 import { mount } from "./core/manager.js";
+import { createWeatherSource } from "./sources/weather.js";
 
 async function init() {
     const container = document.getElementById("dashboard");
@@ -23,6 +24,11 @@ async function init() {
             const element = document.getElementById(widget.id);
 
             await mount(element, widget);
+        }
+
+        if (config.sources?.weather) {
+            const weatherSource = createWeatherSource(config.sources.weather);
+            weatherSource.start();
         }
     } catch (error) {
         console.error("Dashboard initialization failed:", error);

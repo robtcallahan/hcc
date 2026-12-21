@@ -9,3 +9,70 @@
     font-weight: 300;
     font-variant-numeric: tabular-nums;
 }
+
+/* Current weather widget */
+
+.weather-display {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 100%;
+}
+
+.weather-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.weather-location {
+    color: var(--color-text-muted);
+    font-weight: 500;
+}
+
+.weather-main {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.weather-temperature {
+    font-size: clamp(1.8rem, 3vw, 3.5rem);
+    font-weight: 300;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.1;
+}
+
+.weather-condition {
+    color: var(--color-text-muted);
+    text-transform: capitalize;
+}
+
+.weather-icon {
+    font-size: clamp(2rem, 4vw, 4rem);
+    line-height: 1;
+}
+
+.weather-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    padding-top: 8px;
+    border-top: 1px solid var(--color-border);
+}
+
+.weather-label,
+.weather-updated {
+    color: var(--color-text-muted);
+    font-size: 0.8rem;
+}
+
+.weather-stale {
+    color: #fbbf24;
+    background: #fbbf2415;
+    border-radius: 4px;
+    padding: 3px 6px;
+    font-size: 0.75rem;
+}
