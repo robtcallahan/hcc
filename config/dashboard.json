@@ -25,8 +25,8 @@
     {
       "id": "weather",
       "type": "weather",
-      "title": "Weather",
       "locationName": "Winchester",
+      "title": "Current Weather",
       "enabled": true,
       "column": 5,
       "row": 1,
@@ -36,8 +36,8 @@
     {
       "id": "weather-daily",
       "type": "weather-daily",
-      "title": "7-Day Forecast",
       "locationName": "Winchester",
+      "title": "7-Day Forecast",
       "enabled": true,
       "column": 9,
       "row": 1,

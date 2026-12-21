@@ -7,15 +7,25 @@ export function mount(element, config) {
                 <span class="weather-location"></span>
                 <span class="weather-stale" hidden>Stale data</span>
             </div>
-
             <div class="weather-main">
                 <div>
                     <div class="weather-temperature">--</div>
                     <div class="weather-condition">Loading...</div>
                 </div>
+            
+                <div class="weather-high-low">
+                    <div class="weather-high">
+                        <span class="weather-arrow">↑</span>
+                        <span>58°</span>
+                    </div>
+                    <div class="weather-low">
+                        <span class="weather-arrow">↓</span>
+                        <span>35°</span>
+                    </div>
+                </div>
+            
                 <div class="weather-icon"></div>
             </div>
-
             <div class="weather-details">
                 <div>
                     <div class="weather-label">Humidity</div>
@@ -24,6 +34,14 @@ export function mount(element, config) {
                 <div>
                     <div class="weather-label">Wind</div>
                     <div class="weather-wind">--</div>
+                </div>
+                <div>
+                    <div class="weather-label">Sunrise</div>
+                    <div class="weather-sunrise">--</div>
+                </div>
+                <div>
+                    <div class="weather-label">Sunset</div>
+                    <div class="weather-sunset">--</div>
                 </div>
             </div>
 
@@ -37,13 +55,16 @@ export function mount(element, config) {
     const icon = element.querySelector(".weather-icon");
     const humidity = element.querySelector(".weather-humidity");
     const wind = element.querySelector(".weather-wind");
+    const sunrise = element.querySelector(".weather-sunrise");
+    const sunset = element.querySelector(".weather-sunset");
     const updated = element.querySelector(".weather-updated");
     const stale = element.querySelector(".weather-stale");
 
-    location.textContent = config.locationName ?? config.title;
+    location.textContent = `${config.locationName}:  ${config.title}`;
 
     function render(forecast) {
         const current = forecast.current;
+        const today = forecast.daily[0];
 
         temperature.textContent = current.temperature == null
             ? "--"
@@ -59,6 +80,22 @@ export function mount(element, config) {
         wind.textContent = current.wind_speed == null
             ? "--"
             : `${current.wind_speed} mph`;
+
+        sunrise.textContent = today.sunrise == null
+            ? "--"
+            : `${new Date(today.sunrise).toLocaleTimeString([], {
+                hour: "numeric",
+                minute: "2-digit",
+                timeZone: forecast.timezone
+            })}`;
+
+        sunset.textContent = today.sunset == null
+            ? "--"
+            : `${new Date(today.sunset).toLocaleTimeString([], {
+                hour: "numeric",
+                minute: "2-digit",
+                timeZone: forecast.timezone
+            })}`;
 
         icon.textContent = weatherIcon(
             current.weather_condition,
