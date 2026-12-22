@@ -16,10 +16,20 @@
       "id": "clock",
       "type": "clock",
       "title": "Clock",
-      "enabled": true,
+      "enabled": false,
       "column": 1,
       "row": 1,
       "width": 4,
+      "height": 2
+    },
+    {
+      "id": "clock-analog",
+      "type": "clock-analog",
+      "style": "analog",
+      "enabled": true,
+      "column": 1,
+      "row": 1,
+      "width": 3,
       "height": 2
     },
     {
@@ -28,7 +38,7 @@
       "locationName": "Winchester",
       "title": "Current Weather",
       "enabled": true,
-      "column": 5,
+      "column": 4,
       "row": 1,
       "width": 4,
       "height": 2
@@ -39,9 +49,9 @@
       "locationName": "Winchester",
       "title": "7-Day Forecast",
       "enabled": true,
-      "column": 9,
+      "column": 8,
       "row": 1,
-      "width": 4,
+      "width": 5,
       "height": 2
     },
     {
@@ -55,23 +65,23 @@
       "height": 2
     },
     {
-      "id": "garden",
-      "type": "garden",
-      "title": "Garden",
-      "enabled": true,
-      "column": 1,
-      "row": 3,
-      "width": 7,
-      "height": 4
-    },
-    {
       "id": "calendar",
       "type": "calendar",
       "title": "Calendar",
       "enabled": true,
-      "column": 8,
+      "column": 1,
       "row": 3,
-      "width": 5,
+      "width": 6,
+      "height": 4
+    },
+    {
+      "id": "stocks",
+      "type": "stocks",
+      "title": "Stock Market",
+      "enabled": true,
+      "column": 7,
+      "row": 3,
+      "width": 6,
       "height": 4
     },
     {

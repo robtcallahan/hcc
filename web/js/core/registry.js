@@ -1,5 +1,6 @@
 const registry = new Map([
     ["clock", () => import("../widgets/clock.js")],
+    ["clock-analog", () => import("../widgets/clock-analog.js")],
     ["weather", () => import("../widgets/weather.js")],
     ["weather-daily", () => import("../widgets/weather-daily.js")]
 ]);

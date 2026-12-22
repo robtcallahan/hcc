@@ -17,6 +17,7 @@ export function mount(element, config) {
                 <svg viewBox="0 0 ${vbWidth} ${vbHeight}">
                     <g class="chart-grid"></g>
                     <g class="chart-x-labels"></g>
+                    <g class="chart-y-labels"></g>
                     <g class="chart-data-points"></g>
                     <g class="chart-data-values"></g>
                     <g class="chart-precipitation-values"></g>
@@ -43,6 +44,7 @@ export function mount(element, config) {
 
     const grid = element.querySelector(".chart-grid");
     const xLabels = element.querySelector(".chart-x-labels");
+    const yLabels = element.querySelector(".chart-y-labels");
     const dataPoints = element.querySelector(".chart-data-points");
     const dataValues = element.querySelector(".chart-data-values");
     const precipitationValues = element.querySelector(".chart-precipitation-values");
@@ -111,7 +113,7 @@ export function mount(element, config) {
             text.setAttribute("dominant-baseline", "middle");
             text.textContent = `${day.precipitation_accumulation.toFixed(1)}"`;
 
-            grid.appendChild(text);
+            precipitationValues.appendChild(text);
         });
     }
 
@@ -126,7 +128,7 @@ export function mount(element, config) {
             text.setAttribute("dominant-baseline", "middle");
             text.textContent = `${temp.toFixed(0)}°F`;
 
-            grid.appendChild(text);
+            dataValues.appendChild(text);
         });
     }
 
@@ -138,7 +140,7 @@ export function mount(element, config) {
             circle.setAttribute("r", "2.5");
             circle.setAttribute("fill", color);
 
-            grid.appendChild(circle);
+            dataPoints.appendChild(circle);
         });
     }
 
@@ -161,7 +163,7 @@ export function mount(element, config) {
             text.setAttribute("dominant-baseline", "middle");
             text.textContent = dayName;
 
-            grid.appendChild(text);
+            xLabels.appendChild(text);
         });
     }
 
@@ -176,7 +178,7 @@ export function mount(element, config) {
             text.setAttribute("dominant-baseline", "middle");
             text.textContent = y.toString() + "°F";
 
-            grid.appendChild(text);
+            yLabels.appendChild(text);
         }
     }
 

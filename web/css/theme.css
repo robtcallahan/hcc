@@ -6,6 +6,11 @@
     --color-text-muted: #94a3b8;
     --color-accent: #60a5fa;
 
+    --color-clock-ticks: #94A3B8;
+    --color-clock-ticks-accent: #60a5fa;
+    --color-clock-numbers: #E6EDF3;
+    --color-clock-second-hand: #FBBF24;
+
     --widget-radius: 8px;
     --widget-padding: 16px;
     --dashboard-gap: 12px;

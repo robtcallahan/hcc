@@ -10,6 +10,24 @@
     font-variant-numeric: tabular-nums;
 }
 
+.clock-analog {
+    height: 95%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.clock-analog svg {
+    width: 95%;
+    height: 95%;
+    min-height: 0;
+}
+
+.clock-analog-date {
+    display: flex;
+    justify-content: center;
+}
+
 /* Current weather widget */
 
 .weather-display {
