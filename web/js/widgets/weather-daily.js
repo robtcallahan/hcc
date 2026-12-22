@@ -108,7 +108,7 @@ export function mount(element, config) {
             text.setAttribute("x", toX(index, daily.length));
             text.setAttribute("y", (bottom + 27).toString());
             text.setAttribute("fill", "var(--color-text-muted)");
-            text.setAttribute("font-size", "10");
+            text.setAttribute("font-size", "11");
             text.setAttribute("text-anchor", "middle");
             text.setAttribute("dominant-baseline", "middle");
             text.textContent = `${day.precipitation_accumulation.toFixed(1)}"`;
@@ -123,7 +123,7 @@ export function mount(element, config) {
             text.setAttribute("x", toX(index, temps.length));
             text.setAttribute("y", toY(temp) + offset);
             text.setAttribute("fill", "var(--color-text-muted)");
-            text.setAttribute("font-size", "10");
+            text.setAttribute("font-size", "11");
             text.setAttribute("text-anchor", "middle");
             text.setAttribute("dominant-baseline", "middle");
             text.textContent = `${temp.toFixed(0)}°F`;
@@ -158,7 +158,7 @@ export function mount(element, config) {
             text.setAttribute("x", toX(index, daily.length));
             text.setAttribute("y", (bottom + 15).toString());
             text.setAttribute("fill", "var(--color-text-muted)");
-            text.setAttribute("font-size", "10");
+            text.setAttribute("font-size", "11");
             text.setAttribute("text-anchor", "middle");
             text.setAttribute("dominant-baseline", "middle");
             text.textContent = dayName;
@@ -170,10 +170,10 @@ export function mount(element, config) {
     function drawYLabels(from, to, increment) {
         for (let y = from; y <= to; y += increment) {
             const text = document.createElementNS(svgNS, "text");
-            text.setAttribute("x", "26");
+            text.setAttribute("x", "28");
             text.setAttribute("y", toY(y));
             text.setAttribute("fill", "var(--color-text-muted)");
-            text.setAttribute("font-size", "10");
+            text.setAttribute("font-size", "11");
             text.setAttribute("text-anchor", "end");
             text.setAttribute("dominant-baseline", "middle");
             text.textContent = y.toString() + "°F";

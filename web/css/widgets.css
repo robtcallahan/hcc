@@ -1,3 +1,5 @@
+/* Digital Clock Widget */
+
 .widget[data-type="clock"] {
     display: flex;
     justify-content: center;
@@ -10,17 +12,27 @@
     font-variant-numeric: tabular-nums;
 }
 
-.clock-analog {
-    height: 95%;
+/* Analog Clock Widget */
+
+.widget[data-type="clock-analog"] {
     display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}
+
+.clock-analog {
+    display: flex;
+    flex-grow: 1;
+    min-height: 0;
     align-items: center;
     justify-content: center;
 }
 
 .clock-analog svg {
-    width: 95%;
-    height: 95%;
-    min-height: 0;
+    width: 100%;
+    height: 100%;
 }
 
 .clock-analog-date {
@@ -28,13 +40,70 @@
     justify-content: center;
 }
 
-/* Current weather widget */
+/* Calendar Widget */
+
+.calendar {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+}
+
+.calendar-month {
+    text-align: left;
+    margin-bottom: 12px;
+    flex-shrink: 0;
+}
+
+.calendar-body {
+    display: flex;
+    flex-grow: 1;
+    gap: 16px;
+}
+
+.calendar-table-wrapper {
+    height: 100%;
+    overflow: hidden;
+}
+
+.calendar-month-view {
+    width: 100%;
+    height: 100%;
+    table-layout: fixed;
+    border-collapse: separate;
+    border-spacing: 6px;
+    border-radius: 6px;
+}
+
+.calendar-month-view th {
+    text-align: center;
+    padding: 6px;
+    font-weight: normal;
+}
+
+.calendar-month-view td {
+    text-align: left;
+    vertical-align: top;
+    padding: 8px;
+    font-weight: normal;
+    font-size: 14px;
+    /*height: 55px;*/
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+}
+
+td.calendar-month-view-today {
+    color: var(--color-text);
+    background-color: var(--color-border);
+}
+
+/* Current Weather Widget */
 
 .weather-display {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 8px;
+    gap: 10px;
     min-height: 100%;
 }
 
@@ -101,13 +170,33 @@
     font-size: 0.75rem;
 }
 
+.weather-updated {
+    margin-top: auto;
+}
+
+/* Daily Weather Widget */
+
+.widget[data-type="weather-daily"] {
+    display: flex;
+    flex-direction: column;
+    justify-content: left;
+    align-items: stretch;
+    gap: 8px;
+}
+
 .weather-daily {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 8px;
+    height: 100%;
 }
 
+.weather-main {
+    display: flex;
+    flex-grow: 1;
+    min-height: 0;
+}
 .weather-daily svg {
-    display: block;
     width: 100%;
+    height: 100%;
 }
