@@ -33,14 +33,24 @@
       "height": 2
     },
     {
+      "id": "calendar-today",
+      "type": "calendar-today",
+      "title": "Today",
+      "enabled": true,
+      "column": 4,
+      "row": 1,
+      "width": 2,
+      "height": 2
+    },
+    {
       "id": "weather",
       "type": "weather",
       "locationName": "Winchester",
       "title": "Current Weather",
       "enabled": true,
-      "column": 4,
+      "column": 6,
       "row": 1,
-      "width": 4,
+      "width": 2,
       "height": 2
     },
     {

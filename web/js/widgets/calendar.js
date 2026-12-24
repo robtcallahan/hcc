@@ -40,6 +40,11 @@ export function mount(element, config) {
     renderMonth();
     refresh();
 
+    return {
+        destroy() {
+        }
+    };
+
     function renderMonth() {
         calendarMonth.textContent = `${monthLong} ${year}`;
         calendarDays.replaceChildren();
@@ -69,11 +74,6 @@ export function mount(element, config) {
             calendarDays.appendChild(tr);
         }
     }
-
-    return {
-        destroy() {
-        }
-    };
 
     async function refresh() {
         try {
