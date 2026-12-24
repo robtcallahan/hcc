@@ -1,4 +1,5 @@
 import { subscribe } from "../core/pubsub.js";
+import { weatherIcon } from "../utils/weather-icons.js";
 
 export function mount(element, config) {
     const vbHeight = 140;
@@ -161,8 +162,15 @@ export function mount(element, config) {
             text.setAttribute("font-size", "11");
             text.setAttribute("text-anchor", "middle");
             text.setAttribute("dominant-baseline", "middle");
+
             text.textContent = dayName;
 
+            const icon = document.createElementNS(svgNS, "tspan");
+            icon.setAttribute("dx", "4");
+            icon.setAttribute("font-size", "14");
+            icon.textContent = weatherIcon(day.weather_condition);
+
+            text.appendChild(icon);
             xLabels.appendChild(text);
         });
     }
