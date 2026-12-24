@@ -58,7 +58,7 @@ export function mount(element, config) {
 
     const top = 10;
     const bottom = 110;
-    const left = 40;
+    const left = 60;
     const right = 560;
 
     const plotWidth = right - left;
