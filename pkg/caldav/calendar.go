@@ -13,20 +13,17 @@ type Calendar struct {
 	Events []Event
 }
 
-type Event struct {
-}
-
 func (c *Client) DiscoverCalendars() ([]Calendar, error) {
 	xmlPayload := `<?xml version="1.0" encoding="utf-8" ?>
 	<propfind xmlns="DAV:"
-         xmlns:C="urn:ietf:params:xml:ns:caldav">
+         xmlns:C="urn:ietf:params:xml:ns:caldav"
          xmlns:A="http://apple.com/ns/ical/">
-         <prop
+         <prop>
              <displayname/>
              <resourcetype/>
              <A:calendar-color/>
-         </prop
-     </propfind`
+         </prop>
+     </propfind>`
 
 	ms, err := c.sendAndDecodeRequest("PROPFIND", c.calendarHomeURL.String(), "1", xmlPayload)
 	if err != nil {

@@ -97,6 +97,16 @@ td.calendar-month-view-today {
     background-color: var(--color-border);
 }
 
+.calendar-event {
+    font-size: 11px;
+    padding: 2px 4px;
+    margin-top: 4px;
+    border-radius: 3px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
 /* Current Weather Widget */
 
 .weather-display {

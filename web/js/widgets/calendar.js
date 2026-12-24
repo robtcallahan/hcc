@@ -32,47 +32,88 @@ export function mount(element, config) {
     const firstDay = new Date(year, month, 1).getDay();
     const daysInMonth = new Date(year, month+1, 0).getDate();
 
-    const calendarMonth = document.querySelector('.calendar-month');
-    const calendarDays = document.querySelector('.calendar-days');
+    const calendarMonth = element.querySelector('.calendar-month');
+    const calendarDays = element.querySelector('.calendar-days');
+
+    const dayCells = new Map();
 
     renderMonth();
+    refresh();
 
     function renderMonth() {
         calendarMonth.textContent = `${monthLong} ${year}`;
+        calendarDays.replaceChildren();
+        dayCells.clear();
 
-        const rows = daysInMonth / 7 > 4 ? 5 : 4;
-        let dateNum = 1;
-        let start = false;
-        for (let row = 1; row <= rows; row++) {
+        const rows = Math.ceil((firstDay + daysInMonth) / 7);
+
+        for (let row = 0; row < rows; row++) {
             const tr = document.createElement('tr');
 
-            for (let col = 0; col <= 6; col++) {
+            for (let col = 0; col < 7; col++) {
                 const td = document.createElement('td');
+                const dateNum = row * 7 + col - firstDay + 1;
 
-                if (dateNum === date) {
-                    td.classList.add("calendar-month-view-today");
-                }
+                if (dateNum >= 1 && dateNum <= daysInMonth) {
+                    td.textContent = dateNum.toString();
+                    dayCells.set(dateNum, td);
 
-                if (start && dateNum <= daysInMonth) {
-                    td.textContent = dateNum.toString();
-                    dateNum++;
-                }
-                if (!start && col === firstDay) {
-                    td.textContent = dateNum.toString();
-                    dateNum++;
-                    start = true;
+                    if (dateNum === date) {
+                        td.classList.add('calendar-month-view-today');
+                    }
                 }
 
                 tr.appendChild(td);
             }
+
             calendarDays.appendChild(tr);
         }
-        const td = document.createElement('td');
-
     }
 
     return {
         destroy() {
         }
     };
+
+    async function refresh() {
+        try {
+            const response = await fetch('/api/calendar');
+
+            if (!response.ok) {
+                throw new Error(`Calendar request failed: ${response.status}`);
+            }
+
+            const snapshot = await response.json();
+            renderEvents(snapshot.calendars);
+        } catch (err) {
+            console.error('Calendar refresh failed:', err);
+        }
+    }
+
+    function renderEvents(calendars) {
+        element.querySelectorAll('.calendar-event').forEach(el => el.remove());
+
+        for (const calendar of calendars) {
+            for (const event of calendar.events) {
+                const start = new Date(event.start);
+
+                if (start.getFullYear() !== year || start.getMonth() !== month) {
+                    continue;
+                }
+
+                const cell = dayCells.get(start.getDate());
+
+                if (!cell) {
+                    continue;
+                }
+
+                const eventEl = document.createElement('div');
+                eventEl.classList.add('calendar-event');
+                eventEl.textContent = event.title;
+                eventEl.style.borderLeft = `3px solid ${calendar.color}`;
+
+                cell.appendChild(eventEl);
+            }
+        }
+    }
 }

@@ -41,13 +41,13 @@ type Prop struct {
 	DisplayName          string                `xml:"DAV: displayname"`
 	CalendarColor        string                `xml:"http://apple.com/ns/ical/ calendar-color"`
 	ResourceType         ResourceType          `xml:"DAV: resourcetype"`
+	CalendarData         string                `xml:"urn:ietf:params:xml:ns:caldav calendar-data"`
 }
 
 type ResourceType struct {
 	Collection *struct{} `xml:"DAV: collection"`
 	Calendar   *struct{} `xml:"urn:ietf:params:xml:ns:caldav calendar"`
 }
-
 type CalendarHomeSet struct {
 	HRef string `xml:"DAV: href"`
 }
@@ -153,8 +153,8 @@ func (c *Client) sendAndDecodeRequest(method, endpoint, depth, payload string) (
 	}
 	defer resp.Body.Close()
 
-	if resp.StatusCode != 207 {
-		return nil, fmt.Errorf("obtaining home set failed: %s", resp.Status)
+	if resp.StatusCode != http.StatusMultiStatus {
+		return nil, fmt.Errorf("%s %s failed: %s", method, endpoint, resp.Status)
 	}
 
 	body, err := io.ReadAll(resp.Body)

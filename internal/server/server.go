@@ -3,11 +3,13 @@ package server
 import (
 	"net/http"
 
+	"github.com/robtcallahan/hcc/internal/providers/calendar"
 	"github.com/robtcallahan/hcc/internal/providers/weather"
 )
 
 type Dependencies struct {
-	Weather *weather.Service
+	Weather  *weather.Service
+	Calendar *calendar.Service
 }
 
 func New(deps Dependencies) http.Handler {
@@ -24,6 +26,7 @@ func New(deps Dependencies) http.Handler {
 	})
 
 	mux.HandleFunc("GET /api/weather", weatherHandler(deps.Weather))
+	mux.HandleFunc("GET /api/calendar", calendarHandler(deps.Calendar))
 
 	return mux
 }

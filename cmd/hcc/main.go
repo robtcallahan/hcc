@@ -4,8 +4,11 @@ import (
 	"flag"
 	"log"
 	"net/http"
+	"os"
 	"time"
 
+	"github.com/robtcallahan/hcc/internal/providers/calendar"
+	"github.com/robtcallahan/hcc/internal/providers/calendar/icloud"
 	"github.com/robtcallahan/hcc/internal/providers/weather"
 	"github.com/robtcallahan/hcc/internal/providers/weather/openmeteo"
 	"github.com/robtcallahan/hcc/internal/server"
@@ -15,11 +18,18 @@ func main() {
 	addr := flag.String("addr", ":8081", "HTTP listen address")
 	flag.Parse()
 
-	provider := openmeteo.New()
-	weatherService := weather.NewService(provider)
+	weatherProvider := openmeteo.New()
+	weatherService := weather.NewService(weatherProvider)
+
+	calendarProvider, err := icloud.New(os.Getenv("CALDAV_USERNAME"), os.Getenv("CALDAV_PASSWORD"))
+	if err != nil {
+		log.Fatal(err)
+	}
+	calendarService := calendar.NewService(calendarProvider)
 
 	deps := server.Dependencies{
-		Weather: weatherService,
+		Weather:  weatherService,
+		Calendar: calendarService,
 	}
 
 	srv := &http.Server{
