@@ -1,6 +1,6 @@
 {
   "layout": {
-    "columns": 12,
+    "columns": 24,
     "rows": 8,
     "gap": 12
   },
@@ -19,7 +19,7 @@
       "enabled": false,
       "column": 1,
       "row": 1,
-      "width": 4,
+      "width": 8,
       "height": 2
     },
     {
@@ -29,7 +29,7 @@
       "enabled": true,
       "column": 1,
       "row": 1,
-      "width": 3,
+      "width": 6,
       "height": 2
     },
     {
@@ -37,9 +37,9 @@
       "type": "calendar-today",
       "title": "Today",
       "enabled": true,
-      "column": 4,
+      "column": 7,
       "row": 1,
-      "width": 2,
+      "width": 4,
       "height": 2
     },
     {
@@ -48,9 +48,9 @@
       "locationName": "Winchester",
       "title": "Current Weather",
       "enabled": true,
-      "column": 6,
+      "column": 11,
       "row": 1,
-      "width": 2,
+      "width": 4,
       "height": 2
     },
     {
@@ -59,9 +59,9 @@
       "locationName": "Winchester",
       "title": "7-Day Forecast",
       "enabled": true,
-      "column": 8,
+      "column": 15,
       "row": 1,
-      "width": 5,
+      "width": 10,
       "height": 2
     },
     {
@@ -69,9 +69,9 @@
       "type": "stocks",
       "title": "Stocks",
       "enabled": false,
-      "column": 9,
+      "column": 17,
       "row": 1,
-      "width": 4,
+      "width": 8,
       "height": 2
     },
     {
@@ -81,7 +81,7 @@
       "enabled": true,
       "column": 1,
       "row": 3,
-      "width": 6,
+      "width": 12,
       "height": 4
     },
     {
@@ -89,9 +89,9 @@
       "type": "stocks",
       "title": "Stock Market",
       "enabled": true,
-      "column": 7,
+      "column": 13,
       "row": 3,
-      "width": 6,
+      "width": 12,
       "height": 4
     },
     {
@@ -101,7 +101,7 @@
       "enabled": true,
       "column": 1,
       "row": 7,
-      "width": 12,
+      "width": 24,
       "height": 2
     }
   ]
