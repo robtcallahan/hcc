@@ -15,7 +15,8 @@ export function mount(element, config) {
             </div>
     
             <div class="weather-main">
-                <svg viewBox="0 0 ${vbWidth} ${vbHeight}">
+                <svg viewBox="0 0 ${vbWidth} ${vbHeight}" preserveAspectRatio="none">
+<!--                <svg viewBox="0 0 ${vbWidth} ${vbHeight}">-->
                     <g class="chart-grid"></g>
                     <g class="chart-x-labels"></g>
                     <g class="chart-y-labels"></g>
