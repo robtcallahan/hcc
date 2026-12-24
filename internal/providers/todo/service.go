@@ -29,7 +29,7 @@ type Service struct {
 func NewService(provider Provider) *Service {
 	return &Service{
 		provider: provider,
-		ttl:      time.Minute * 5,
+		ttl:      time.Minute,
 	}
 }
 

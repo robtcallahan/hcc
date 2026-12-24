@@ -4,7 +4,8 @@ const registry = new Map([
     ["weather", () => import("../widgets/weather.js")],
     ["weather-daily", () => import("../widgets/weather-daily.js")],
     ["calendar", () => import("../widgets/calendar.js")],
-    ["calendar-today", () => import("../widgets/calendar-today.js")]
+    ["calendar-today", () => import("../widgets/calendar-today.js")],
+    ["todo", () => import("../widgets/todo.js")]
 ]);
 
 export async function mountWidget(element, config) {

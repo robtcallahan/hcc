@@ -20,11 +20,10 @@ func main() {
 		log.Fatal(err)
 	}
 
-	//today := "CrgKv3pN7D82EDDaHukrE4"
-	nextUp := "2LsixJXB4nKMrH6VXSBGjq"
+	defer client.Close()
 
 	ctx := context.Background()
-	items, err := client.GetToday(ctx, nextUp, time.Now())
+	items, err := client.GetToday(ctx, time.Now())
 	if err != nil {
 		log.Fatal(err)
 	}

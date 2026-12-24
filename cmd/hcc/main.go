@@ -9,13 +9,23 @@ import (
 
 	"github.com/robtcallahan/hcc/internal/providers/calendar"
 	"github.com/robtcallahan/hcc/internal/providers/calendar/icloud"
+	"github.com/robtcallahan/hcc/internal/providers/todo"
+	thingsprovider "github.com/robtcallahan/hcc/internal/providers/todo/things"
 	"github.com/robtcallahan/hcc/internal/providers/weather"
 	"github.com/robtcallahan/hcc/internal/providers/weather/openmeteo"
 	"github.com/robtcallahan/hcc/internal/server"
+	"github.com/robtcallahan/hcc/pkg/things"
 )
 
 func main() {
+	if err := run(); err != nil {
+		log.Fatal(err)
+	}
+}
+
+func run() error {
 	addr := flag.String("addr", ":8081", "HTTP listen address")
+	thingsDB := flag.String("things-db", "", "Optional path to Things SQLite database")
 	flag.Parse()
 
 	weatherProvider := openmeteo.New()
@@ -23,13 +33,32 @@ func main() {
 
 	calendarProvider, err := icloud.New(os.Getenv("CALDAV_USERNAME"), os.Getenv("CALDAV_PASSWORD"))
 	if err != nil {
-		log.Fatal(err)
+		return err
 	}
 	calendarService := calendar.NewService(calendarProvider)
+
+	// Things is optional: a missing database must not prevent other widgets from working.
+	var todoService *todo.Service
+	dbPath := *thingsDB
+	if dbPath == "" {
+		dbPath, err = things.FindDatabase()
+	}
+	if err != nil {
+		log.Printf("Things database unavailable: %v", err)
+	} else {
+		todoProvider, err := thingsprovider.New(dbPath)
+		if err != nil {
+			log.Printf("Things provider unavailable: %v", err)
+		} else {
+			defer todoProvider.Close()
+			todoService = todo.NewService(todoProvider)
+		}
+	}
 
 	deps := server.Dependencies{
 		Weather:  weatherService,
 		Calendar: calendarService,
+		Todo:     todoService,
 	}
 
 	srv := &http.Server{
@@ -38,5 +67,8 @@ func main() {
 		ReadHeaderTimeout: 5 * time.Second,
 	}
 	log.Printf("HCC listening on %s", *addr)
-	log.Fatal(srv.ListenAndServe())
+	if err := srv.ListenAndServe(); err != nil && err != http.ErrServerClosed {
+		return err
+	}
+	return nil
 }
