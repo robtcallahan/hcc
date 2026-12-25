@@ -72,7 +72,7 @@
       "column": 1,
       "row": 3,
       "width": 5,
-      "height": 4
+      "height": 6
     },
     {
       "id": "calendar",
@@ -99,9 +99,14 @@
       "type": "news",
       "title": "News",
       "enabled": true,
-      "column": 1,
+      "lookbackHours": 12,
+      "maxItems": 20,
+      "includeCategories": [],
+      "excludeCategories": [],
+      "refreshInterval": 300000,
+      "column": 6,
       "row": 7,
-      "width": 24,
+      "width": 19,
       "height": 2
     }
   ]
