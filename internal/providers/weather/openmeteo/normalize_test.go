@@ -5,6 +5,8 @@ import (
 	"os"
 	"testing"
 	"time"
+
+	openmeteoclient "github.com/robtcallahan/hcc/pkg/openmeteo"
 )
 
 func TestNormalizeResponse(t *testing.T) {
@@ -375,7 +377,7 @@ func TestNormalizeMismatchedHourlyLengths(t *testing.T) {
 	}
 }
 
-func loadResponse(t *testing.T) response {
+func loadResponse(t *testing.T) openmeteoclient.Response {
 	t.Helper()
 
 	data, err := os.ReadFile("testdata/weather-response.json")
@@ -383,7 +385,7 @@ func loadResponse(t *testing.T) response {
 		t.Fatalf("Unable to read fixture: %v", err)
 	}
 
-	var resp response
+	var resp openmeteoclient.Response
 
 	if err := json.Unmarshal(data, &resp); err != nil {
 		t.Fatalf("Unable to unmarshal response: %v", err)

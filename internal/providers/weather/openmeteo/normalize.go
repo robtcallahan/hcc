@@ -5,9 +5,10 @@ import (
 	"time"
 
 	"github.com/robtcallahan/hcc/internal/providers/weather"
+	openmeteoclient "github.com/robtcallahan/hcc/pkg/openmeteo"
 )
 
-func normalizeResponse(raw response) (*weather.Forecast, error) {
+func normalizeResponse(raw openmeteoclient.Response) (*weather.Forecast, error) {
 	var warnings []string
 
 	tz, err := time.LoadLocation(raw.Timezone)
@@ -47,7 +48,7 @@ func normalizeResponse(raw response) (*weather.Forecast, error) {
 	return forecast, nil
 }
 
-func normalizeCurrent(raw current, tz *time.Location) (*weather.CurrentConditions, []string, error) {
+func normalizeCurrent(raw openmeteoclient.Current, tz *time.Location) (*weather.CurrentConditions, []string, error) {
 	var warnings []string
 
 	t, err := time.ParseInLocation("2006-01-02T15:04", raw.Time, tz)
@@ -77,7 +78,7 @@ func normalizeCurrent(raw current, tz *time.Location) (*weather.CurrentCondition
 	return current, warnings, nil
 }
 
-func normalizeHourly(raw hourly, tz *time.Location) ([]weather.HourlyForecast, []string, error) {
+func normalizeHourly(raw openmeteoclient.Hourly, tz *time.Location) ([]weather.HourlyForecast, []string, error) {
 	var warnings []string
 	result := make([]weather.HourlyForecast, 0, len(raw.Time))
 
@@ -110,7 +111,7 @@ func normalizeHourly(raw hourly, tz *time.Location) ([]weather.HourlyForecast, [
 	return result, warnings, nil
 }
 
-func normalizeDaily(raw daily, tz *time.Location) ([]weather.DailyForecast, []string, error) {
+func normalizeDaily(raw openmeteoclient.Daily, tz *time.Location) ([]weather.DailyForecast, []string, error) {
 	var warnings []string
 	result := make([]weather.DailyForecast, 0, len(raw.Time))
 

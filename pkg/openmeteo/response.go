@@ -1,15 +1,15 @@
 package openmeteo
 
-type response struct {
+type Response struct {
 	Latitude  float64 `json:"latitude"`
 	Longitude float64 `json:"longitude"`
 	Timezone  string  `json:"timezone"`
-	Current   current `json:"current"`
-	Hourly    hourly  `json:"hourly"`
-	Daily     daily   `json:"daily"`
+	Current   Current `json:"current"`
+	Hourly    Hourly  `json:"hourly"`
+	Daily     Daily   `json:"daily"`
 }
 
-type current struct {
+type Current struct {
 	Time               string   `json:"time"`
 	Interval           int      `json:"interval"`
 	Temperature2m      *float64 `json:"temperature_2m"`
@@ -20,14 +20,14 @@ type current struct {
 	IsDay              *int     `json:"is_day"`
 }
 
-type hourly struct {
+type Hourly struct {
 	Time                     []string   `json:"time"`
 	Temperature2m            []*float64 `json:"temperature_2m"`
 	PrecipitationProbability []*int     `json:"precipitation_probability"`
 	Precipitation            []*float64 `json:"precipitation"`
 }
 
-type daily struct {
+type Daily struct {
 	Time             []string   `json:"time"`
 	Temperature2mMax []*float64 `json:"temperature_2m_max"`
 	Temperature2mMin []*float64 `json:"temperature_2m_min"`
