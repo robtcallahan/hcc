@@ -9,52 +9,52 @@ export function mount(element, config) {
     const heading = element.querySelector('.calendar-today-header');
     const main = element.querySelector('.calendar-today-main');
 
-    const now = new Date();
-    const year = now.getFullYear();
-    const month = now.getMonth();
-    const date = now.getDate();
-
-    const headDiv = document.createElement('div');
-    headDiv.classList.add('calendar-today-head');
-    headDiv.textContent = "Today";
-    heading.appendChild(headDiv);
+    const headerSpan = document.createElement('span');
+    heading.appendChild(headerSpan);
 
     refreshToday();
+    const intervalId = setInterval(refreshToday, 5 * 60 * 1000);
 
     return {
         destroy() {
+            clearInterval(intervalId);
         }
     };
 
-    function renderTodaysEvents(calendars) {
+    function renderTodaysEvents(calendars, now) {
+        const year = now.getFullYear();
+        const month = now.getMonth();
+        const date = now.getDate();
+
         main.replaceChildren();
 
         for (const calendar of calendars) {
             for (const event of calendar.events) {
                 const start = new Date(event.start);
-                const end = new Date(event.end);
 
                 if (start.getFullYear() !== year ||
                     start.getMonth() !== month ||
                     start.getDate() !== date) {
                     continue;
                 }
-                const startTime = new Date(event.start).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+
+                const startTime = start.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
                 const endTime = new Date(event.end).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+                const eventFromTo = startTime === endTime ? "📅" : `${startTime}‑${endTime}`;
 
                 const div = document.createElement('div');
 
-                let span = document.createElement('span');
-                span.classList.add('calendar-today-event-time');
-                span.textContent = `${startTime} - ${endTime}`;
-                span.style.borderLeft = `3px solid ${calendar.color}`;
-                div.appendChild(span);
+                const timeSpan = document.createElement('span');
+                timeSpan.classList.add('calendar-today-event-time');
+                timeSpan.textContent = eventFromTo;
+                timeSpan.style.borderLeft = `3px solid ${calendar.color}`;
+                div.appendChild(timeSpan);
 
-                span = document.createElement('span');
-                span.classList.add('calendar-today-event');
-                span.textContent = event.title;
+                const titleSpan = document.createElement('span');
+                titleSpan.classList.add('calendar-today-event');
+                titleSpan.textContent = event.title;
+                div.appendChild(titleSpan);
 
-                div.appendChild(span);
                 main.appendChild(div);
             }
         }
@@ -63,13 +63,14 @@ export function mount(element, config) {
             const div = document.createElement('div');
             div.classList.add('calendar-event');
             div.textContent = "No events!";
-            // div.style.borderLeft = `3px solid ${calendar.color}`;
-
             main.appendChild(div);
         }
     }
 
     async function refreshToday() {
+        const now = new Date();
+        headerSpan.textContent = `Today ${now.toLocaleDateString()}`;
+
         try {
             const response = await fetch('/api/calendar');
 
@@ -78,10 +79,9 @@ export function mount(element, config) {
             }
 
             const snapshot = await response.json();
-            renderTodaysEvents(snapshot.calendars);
+            renderTodaysEvents(snapshot.calendars, now);
         } catch (err) {
             console.error('Calendar refresh failed:', err);
         }
     }
-
 }

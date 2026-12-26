@@ -53,6 +53,8 @@
     text-align: left;
     margin-bottom: 12px;
     flex-shrink: 0;
+    color: var(--color-text-muted);
+    font-weight: 500;
 }
 
 .calendar-body {
@@ -116,10 +118,17 @@ td.calendar-month-view-today {
     gap: 12px;
 }
 
-.calendar-today-head {
+.calendar-today-header {
     color: var(--color-text-muted);
     font-weight: 500;
-    margin-bottom: 20px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.calendar-today-main > div {
+    display: flex;
+    align-items: baseline;
 }
 
 .calendar-today-event {
@@ -135,10 +144,8 @@ td.calendar-month-view-today {
     font-size: 13px;
     font-weight: lighter;
     padding: 2px 4px;
-    /*margin-top: 4px;*/
-    /*white-space: nowrap;*/
-    /*overflow: hidden;*/
-    /*text-overflow: ellipsis;*/
+    white-space: nowrap;
+    flex-shrink: 0; /* Prevents the time from getting squished */
 }
 
 /* Current Weather Widget */
@@ -265,6 +272,8 @@ td.calendar-month-view-today {
     justify-content: space-between;
     gap: 8px;
     flex-shrink: 0;
+    color: var(--color-text-muted);
+    font-weight: 500;
 }
 
 .todo-title {
@@ -335,3 +344,43 @@ td.calendar-month-view-today {
     color: #fbbf24;
     font-size: 0.7rem;
 }
+
+/* Quote of the Day */
+.qotd {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    height: 100%;
+    min-height: 0;
+}
+
+.qotd-header {
+    color: var(--color-text-muted);
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+
+.qotd-main {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    height: 100%;
+    min-height: 0;
+}
+
+.qotd-quote {
+    font-size: 14px;
+    /*padding: 2px 4px;*/
+    /*margin-top: 4px;*/
+    white-space: wrap;
+    overflow: auto;
+    text-overflow: ellipsis;
+}
+
+.qotd-author {
+    color: var(--color-text-muted);
+    font-size: 10px;
+    font-style: italic;
+    text-align: right;
+}
+

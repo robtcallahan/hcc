@@ -14,3 +14,8 @@
     min-height: 0;
     overflow: auto;
 }
+
+section {
+    color: var(--color-text-muted);
+    font-weight: 500;
+}
