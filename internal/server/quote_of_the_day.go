@@ -20,7 +20,7 @@ func qotdHandler(service *quote_of_the_day.Service) http.HandlerFunc {
 		w.Header().Set("Content-Type", "application/json")
 
 		if err := json.NewEncoder(w).Encode(quote); err != nil {
-			log.Printf("Quote of the day forecast: %v", err)
+			log.Printf("Encoding quote of the day: %v", err)
 		}
 	}
 }

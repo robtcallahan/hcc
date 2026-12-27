@@ -4,15 +4,12 @@ export function mount(element, config) {
             <div class="qotd-header">Quote of the Day</div>
             <div class="qotd-main">
                 <div class="qotd-quote"></div>
-                <div class="qotd-author">
+                <div class="qotd-author"></div>
             </div>
             <div class="qotd-image-container"></div>
         </div>
 `;
 
-    const title = element.querySelector(".todo-title");
-    const stale = element.querySelector(".todo-stale");
-    const qotd = element.querySelector('.qotd');
     const quote = element.querySelector('.qotd-quote');
     const author = element.querySelector('.qotd-author');
     const image = element.querySelector('.qotd-image-container');

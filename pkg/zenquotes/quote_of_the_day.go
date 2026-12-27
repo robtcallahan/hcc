@@ -36,7 +36,7 @@ func (c *Client) GetQuoteOfTheDay(ctx context.Context) (*Response, error) {
 		return nil, fmt.Errorf("decode quote of the day response: %w", err)
 	}
 
-	if len(result) > 1 {
+	if len(result) != 1 {
 		return nil, fmt.Errorf("fetch quote of the day returned %d entries", len(result))
 	}
 
@@ -54,6 +54,8 @@ func (c *Client) GetQuoteOfTheDay(ctx context.Context) (*Response, error) {
 	if err != nil {
 		return nil, fmt.Errorf("fetch quote of the day image: %w", err)
 	}
+
+	defer resp.Body.Close()
 
 	if resp.StatusCode != http.StatusOK {
 		return nil, fmt.Errorf("zenquotes returned HTTP %d", resp.StatusCode)
