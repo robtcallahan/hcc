@@ -6,6 +6,7 @@ export function mount(element, config) {
                 <div class="qotd-quote"></div>
                 <div class="qotd-author">
             </div>
+            <div class="qotd-image-container"></div>
         </div>
 `;
 
@@ -14,20 +15,23 @@ export function mount(element, config) {
     const qotd = element.querySelector('.qotd');
     const quote = element.querySelector('.qotd-quote');
     const author = element.querySelector('.qotd-author');
+    const image = element.querySelector('.qotd-image-container');
 
-    // getQuoteOfTheDay();
-    renderQuote("blah");
+    getQuoteOfTheDay();
 
     function renderQuote(q) {
-        // quote.textContent = q.q;
-        // author.textContent = q.a;
-        quote.textContent = "Change is hardest at the beginning, messiest in the middle and best at the end.";
-        author.textContent = "— Robin Sharma";
+        quote.textContent = q.quoted;
+        author.textContent = `— ${q.author}`;
+
+        const img = document.createElement('img');
+        img.className = 'qotd-image';
+        img.src = `data:image/jpeg;base64,${q.image}`;
+        image.appendChild(img);
     }
 
     async function getQuoteOfTheDay() {
         try {
-            const response = await fetch('https://zenquotes.io/api/today');
+            const response = await fetch('/api/qotd', {});
 
             if (!response.ok) {
                 throw new Error(`Zen Quotes request failed: ${response.status}`);
