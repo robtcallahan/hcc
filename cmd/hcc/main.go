@@ -9,6 +9,8 @@ import (
 
 	"github.com/robtcallahan/hcc/internal/providers/calendar"
 	"github.com/robtcallahan/hcc/internal/providers/calendar/icloud"
+	"github.com/robtcallahan/hcc/internal/providers/news"
+	"github.com/robtcallahan/hcc/internal/providers/news/rss"
 	"github.com/robtcallahan/hcc/internal/providers/quote_of_the_day"
 	"github.com/robtcallahan/hcc/internal/providers/quote_of_the_day/zenquotes"
 	"github.com/robtcallahan/hcc/internal/providers/todo"
@@ -42,6 +44,9 @@ func run() error {
 	qotdProvider := zenquotes.New()
 	qotdService := quote_of_the_day.NewService(qotdProvider)
 
+	newsProvider := rss.New()
+	newsService := news.NewService(newsProvider)
+
 	// Things is optional: a missing database must not prevent other widgets from working.
 	var todoService *todo.Service
 	dbPath := *thingsDB
@@ -65,6 +70,7 @@ func run() error {
 		Calendar: calendarService,
 		Todo:     todoService,
 		QOTD:     qotdService,
+		News:     newsService,
 	}
 
 	srv := &http.Server{

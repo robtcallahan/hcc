@@ -4,6 +4,7 @@ import (
 	"net/http"
 
 	"github.com/robtcallahan/hcc/internal/providers/calendar"
+	"github.com/robtcallahan/hcc/internal/providers/news"
 	"github.com/robtcallahan/hcc/internal/providers/quote_of_the_day"
 	"github.com/robtcallahan/hcc/internal/providers/todo"
 	"github.com/robtcallahan/hcc/internal/providers/weather"
@@ -14,6 +15,7 @@ type Dependencies struct {
 	Calendar *calendar.Service
 	Todo     *todo.Service
 	QOTD     *quote_of_the_day.Service
+	News     *news.Service
 }
 
 func New(deps Dependencies) http.Handler {
@@ -33,6 +35,7 @@ func New(deps Dependencies) http.Handler {
 	mux.HandleFunc("GET /api/calendar", calendarHandler(deps.Calendar))
 	mux.HandleFunc("GET /api/todos", todoHandler(deps.Todo))
 	mux.HandleFunc("GET /api/qotd", qotdHandler(deps.QOTD))
+	mux.HandleFunc("GET /api/news", newsHandler(deps.News))
 
 	return mux
 }
