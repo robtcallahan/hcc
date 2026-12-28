@@ -18,3 +18,9 @@ type Event struct {
 	End      time.Time `json:"end"`
 	Location string    `json:"location"`
 }
+
+type Snapshot struct {
+	Calendars []Calendar `json:"calendars"`
+	FetchedAt time.Time  `json:"fetchedAt"`
+	Stale     bool       `json:"stale"`
+}

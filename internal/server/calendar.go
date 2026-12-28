@@ -16,7 +16,7 @@ func calendarHandler(service *calendar.Service) http.HandlerFunc {
 		firstDay := time.Date(now.Year(), now.Month(), 1, 0, 0, 0, 0, now.Location())
 		firstDayNextMonth := firstDay.AddDate(0, 1, 0)
 
-		snapshot, err := service.GetCalendars(firstDay, firstDayNextMonth)
+		snapshot, err := service.GetCalendars(r.Context(), firstDay, firstDayNextMonth)
 		if err != nil {
 			log.Printf("Calendar service: %v", err)
 			http.Error(w, "Calendar temporarily unavailable", http.StatusServiceUnavailable)

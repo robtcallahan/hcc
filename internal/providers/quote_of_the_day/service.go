@@ -3,15 +3,15 @@ package quote_of_the_day
 import "context"
 
 type Service struct {
-	Provider Provider
+	provider Provider
 }
 
 func NewService(provider Provider) *Service {
 	return &Service{
-		Provider: provider,
+		provider: provider,
 	}
 }
 
 func (s *Service) GetQuoteOfTheDay(ctx context.Context) (*Quote, error) {
-	return s.Provider.GetQuoteOfTheDay(ctx)
+	return s.provider.GetQuoteOfTheDay(ctx)
 }

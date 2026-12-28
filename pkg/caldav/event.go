@@ -1,6 +1,7 @@
 package caldav
 
 import (
+	"context"
 	"fmt"
 	"log"
 	"net/url"
@@ -27,10 +28,10 @@ func (e Event) Duration() time.Duration {
 	return e.End.Sub(e.Start)
 }
 
-func (c *Client) GetEvents(calendarURL *url.URL, start, end time.Time) ([]Event, error) {
-	ms, err := c.sendAndDecodeRequest("REPORT", calendarURL.String(), "1", buildEventQuery(start, end))
+func (c *Client) GetEvents(ctx context.Context, calendarURL *url.URL, start, end time.Time) ([]Event, error) {
+	ms, err := c.sendAndDecodeRequest(ctx, "REPORT", calendarURL.String(), "1", buildEventQuery(start, end))
 	if err != nil {
-		return nil, fmt.Errorf("error executing request: %v", err)
+		return nil, fmt.Errorf("error executing request: %w", err)
 	}
 
 	events, err := parseEvents(ms)

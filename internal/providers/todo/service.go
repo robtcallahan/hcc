@@ -13,12 +13,6 @@ type cacheEntry struct {
 	fetchedAt time.Time
 }
 
-type Snapshot struct {
-	Projects  []Project `json:"projects"`
-	FetchedAt time.Time `json:"fetchedAt"`
-	Stale     bool      `json:"stale"`
-}
-
 type Service struct {
 	provider Provider
 	cache    cacheEntry

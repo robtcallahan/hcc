@@ -1,16 +1,13 @@
 package caldav
 
 import (
-	"bytes"
-	"encoding/xml"
+	"context"
 	"fmt"
-	"io"
-	"net/http"
 	"net/url"
 	"strings"
 )
 
-func (c *Client) DiscoverPrincipal() error {
+func (c *Client) DiscoverPrincipal(ctx context.Context) error {
 	xmlPayload := `<?xml version="1.0" encoding="utf-8" ?>
 	<propfind xmlns="DAV:">
         <prop>
@@ -18,9 +15,9 @@ func (c *Client) DiscoverPrincipal() error {
         </prop>
     </propfind>`
 
-	ms, err := c.sendAndDecodeRequest("PROPFIND", c.baseURL.String(), "0", xmlPayload)
+	ms, err := c.sendAndDecodeRequest(ctx, "PROPFIND", c.baseURL.String(), "0", xmlPayload)
 	if err != nil {
-		return fmt.Errorf("error executing request: %v", err)
+		return fmt.Errorf("error executing request: %w", err)
 	}
 
 	if !strings.Contains(ms.Response[0].Propstat[0].Status, "200") {
@@ -36,7 +33,7 @@ func (c *Client) DiscoverPrincipal() error {
 	return nil
 }
 
-func (c *Client) DiscoverCalendarHome() error {
+func (c *Client) DiscoverCalendarHome(ctx context.Context) error {
 	xmlPayload := `<?xml version="1.0" encoding="utf-8" ?>
 	<propfind xmlns="DAV:"
           xmlns:C="urn:ietf:params:xml:ns:caldav"
@@ -46,9 +43,9 @@ func (c *Client) DiscoverCalendarHome() error {
 		</prop>
 	</propfind>`
 
-	ms, err := c.sendAndDecodeRequest("PROPFIND", c.principalURL.String(), "0", xmlPayload)
+	ms, err := c.sendAndDecodeRequest(ctx, "PROPFIND", c.principalURL.String(), "0", xmlPayload)
 	if err != nil {
-		return fmt.Errorf("error executing request: %v", err)
+		return fmt.Errorf("error executing request: %w", err)
 	}
 
 	if !strings.Contains(ms.Response[0].Propstat[0].Status, "200") {
@@ -66,37 +63,4 @@ func (c *Client) DiscoverCalendarHome() error {
 
 	c.calendarHomeURL = c.baseURL.ResolveReference(home)
 	return nil
-}
-
-func (c *Client) sendAndDecodeRequest(method, endpoint, depth, payload string) (*Multistatus, error) {
-	req, err := http.NewRequest(method, endpoint, bytes.NewBufferString(payload))
-	if err != nil {
-		return nil, fmt.Errorf("could not create request: %v", err)
-	}
-
-	req.Header.Set("Content-Type", "application/xml; charset=utf-8")
-	req.Header.Set("Depth", depth)
-	req.SetBasicAuth(c.username, c.password)
-
-	resp, err := c.httpClient.Do(req)
-	if err != nil {
-		return nil, fmt.Errorf("error executing request: %v", err)
-	}
-	defer resp.Body.Close()
-
-	if resp.StatusCode != http.StatusMultiStatus {
-		return nil, fmt.Errorf("%s %s failed: %s", method, endpoint, resp.Status)
-	}
-
-	body, err := io.ReadAll(resp.Body)
-	if err != nil {
-		return nil, fmt.Errorf("error reading response body: %v", err)
-	}
-
-	var ms Multistatus
-	if err := xml.Unmarshal(body, &ms); err != nil {
-		return nil, fmt.Errorf("error unmarshalling response: %v", err)
-	}
-
-	return &ms, nil
 }

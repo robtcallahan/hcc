@@ -1,7 +1,9 @@
 package caldav
 
 import (
+	"context"
 	"encoding/xml"
+	"errors"
 	"fmt"
 	"io"
 	"net/http"
@@ -78,7 +80,7 @@ func TestDiscoverPrincipal(t *testing.T) {
 
 	client.httpClient = server.Client()
 
-	err = client.DiscoverPrincipal()
+	err = client.DiscoverPrincipal(context.Background())
 	if err != nil {
 		t.Fatalf("DiscoverPrincipal failed: %v", err)
 	}
@@ -141,7 +143,7 @@ func TestDiscoverCalendarHome(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	if err := client.DiscoverCalendarHome(); err != nil {
+	if err := client.DiscoverCalendarHome(context.Background()); err != nil {
 		t.Fatal(err)
 	}
 
@@ -265,7 +267,7 @@ func TestDiscoverCalendars(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	calendars, err := client.DiscoverCalendars()
+	calendars, err := client.DiscoverCalendars(context.Background())
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -483,7 +485,7 @@ END:VCALENDAR
 	start := time.Date(2026, time.December, 1, 0, 0, 0, 0, eastern)
 	end := start.AddDate(0, 1, 0)
 
-	events, err := client.GetEvents(calendarURL, start, end)
+	events, err := client.GetEvents(context.Background(), calendarURL, start, end)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -577,5 +579,25 @@ END:VCALENDAR
 		if gotEnd != want.End {
 			t.Errorf("expected end %q, got %q", want.End, gotEnd)
 		}
+	}
+}
+
+func TestDiscoverPrincipalCanceledContext(t *testing.T) {
+	server := httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		t.Error("canceled request reached server")
+	}))
+	defer server.Close()
+
+	client, err := New(server.URL, "test-user", "test-password")
+	if err != nil {
+		t.Fatal(err)
+	}
+	client.httpClient = server.Client()
+
+	ctx, cancel := context.WithCancel(context.Background())
+	cancel()
+
+	if err := client.DiscoverPrincipal(ctx); !errors.Is(err, context.Canceled) {
+		t.Fatalf("expected context.Canceled, got %v", err)
 	}
 }
