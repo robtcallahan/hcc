@@ -1,11 +1,11 @@
 package calendar
 
 import (
+	"context"
 	"time"
 )
 
 type Provider interface {
-	GetCalendars() ([]Calendar, error)
-	GetEvents(calendarID string, startDate, endDate time.Time) ([]Event, error)
+	GetCalendars(ctx context.Context) ([]Calendar, error)
+	GetEvents(ctx context.Context, calendarID string, startDate, endDate time.Time) ([]Event, error)
 }
-

@@ -1,6 +1,7 @@
 package main
 
 import (
+	"context"
 	"fmt"
 	"log"
 	"os"
@@ -12,6 +13,7 @@ import (
 const BaseURL = "https://caldav.icloud.com/.well-known/caldav/"
 
 func main() {
+	ctx := context.Background()
 	username := os.Getenv("CALDAV_USERNAME")
 	password := os.Getenv("CALDAV_PASSWORD")
 
@@ -20,17 +22,17 @@ func main() {
 		log.Fatal(err)
 	}
 
-	err = client.DiscoverPrincipal()
+	err = client.DiscoverPrincipal(ctx)
 	if err != nil {
 		log.Fatal(err)
 	}
 
-	err = client.DiscoverCalendarHome()
+	err = client.DiscoverCalendarHome(ctx)
 	if err != nil {
 		log.Fatal(err)
 	}
 
-	calendars, err := client.DiscoverCalendars()
+	calendars, err := client.DiscoverCalendars(ctx)
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -46,7 +48,7 @@ func main() {
 
 	for _, calendar := range calendars {
 		if calendar.Name == "Work" {
-			events, err := client.GetEvents(calendar.URL, start, end)
+			events, err := client.GetEvents(ctx, calendar.URL, start, end)
 			if err != nil {
 				log.Fatal(err)
 			}

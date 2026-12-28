@@ -4,7 +4,7 @@ import (
 	"context"
 
 	"github.com/robtcallahan/hcc/internal/providers/quote_of_the_day"
-	"github.com/robtcallahan/hcc/pkg/zenquotes"
+	zenquotesclient "github.com/robtcallahan/hcc/pkg/zenquotes"
 )
 
 const QotdURL = "https://zenquotes.io/api/today"
@@ -12,12 +12,12 @@ const QotdURL = "https://zenquotes.io/api/today"
 var _ quote_of_the_day.Provider = (*Provider)(nil)
 
 type Provider struct {
-	client *zenquotes.Client
+	client *zenquotesclient.Client
 }
 
 func New() *Provider {
 	return &Provider{
-		client: zenquotes.New(QotdURL),
+		client: zenquotesclient.New(QotdURL),
 	}
 }
 
@@ -26,9 +26,5 @@ func (p *Provider) GetQuoteOfTheDay(ctx context.Context) (*quote_of_the_day.Quot
 	if err != nil {
 		return nil, err
 	}
-	quote, err := normalizeResponse(resp)
-	if err != nil {
-		return nil, err
-	}
-	return quote, nil
+	return normalizeResponse(resp), nil
 }

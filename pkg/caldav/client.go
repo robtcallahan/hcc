@@ -1,8 +1,11 @@
 package caldav
 
 import (
+	"bytes"
+	"context"
 	"encoding/xml"
 	"fmt"
+	"io"
 	"net/http"
 	"net/url"
 	"time"
@@ -17,42 +20,6 @@ type Client struct {
 	password        string
 }
 
-type Multistatus struct {
-	XMLName  xml.Name   `xml:"DAV: multistatus"`
-	Response []Response `xml:"DAV: response"`
-}
-
-type Response struct {
-	Href     string     `xml:"DAV: href"`
-	Propstat []Propstat `xml:"DAV: propstat"`
-}
-
-type Propstat struct {
-	Prop   []Prop `xml:"DAV: prop"`
-	Status string `xml:"DAV: status"` // e.g., "HTTP/1.1 200 OK" or "HTTP/1.1 404 Not Found"
-}
-
-type Prop struct {
-	CurrentUserPrincipal *CurrentUserPrincipal `xml:"DAV: current-user-principal"`
-	CalendarHomeSet      *CalendarHomeSet      `xml:"urn:ietf:params:xml:ns:caldav calendar-home-set"`
-	DisplayName          string                `xml:"DAV: displayname"`
-	CalendarColor        string                `xml:"http://apple.com/ns/ical/ calendar-color"`
-	ResourceType         ResourceType          `xml:"DAV: resourcetype"`
-	CalendarData         string                `xml:"urn:ietf:params:xml:ns:caldav calendar-data"`
-}
-
-type ResourceType struct {
-	Collection *struct{} `xml:"DAV: collection"`
-	Calendar   *struct{} `xml:"urn:ietf:params:xml:ns:caldav calendar"`
-}
-type CalendarHomeSet struct {
-	HRef string `xml:"DAV: href"`
-}
-
-type CurrentUserPrincipal struct {
-	HRef string `xml:"DAV: href"`
-}
-
 func New(baseURL, username, password string) (*Client, error) {
 	u, err := url.Parse(baseURL)
 	if err != nil {
@@ -65,13 +32,45 @@ func New(baseURL, username, password string) (*Client, error) {
 		return nil, fmt.Errorf("invalid base URL, missing host: %s", baseURL)
 	}
 
-	client := &Client{
+	return &Client{
 		httpClient: &http.Client{
 			Timeout: 10 * time.Second,
 		},
 		baseURL:  u,
 		username: username,
 		password: password,
+	}, nil
+}
+
+func (c *Client) sendAndDecodeRequest(ctx context.Context, method, endpoint, depth, payload string) (*Multistatus, error) {
+	req, err := http.NewRequestWithContext(ctx, method, endpoint, bytes.NewBufferString(payload))
+	if err != nil {
+		return nil, fmt.Errorf("could not create request: %w", err)
 	}
-	return client, nil
+
+	req.Header.Set("Content-Type", "application/xml; charset=utf-8")
+	req.Header.Set("Depth", depth)
+	req.SetBasicAuth(c.username, c.password)
+
+	resp, err := c.httpClient.Do(req)
+	if err != nil {
+		return nil, fmt.Errorf("error executing request: %w", err)
+	}
+	defer resp.Body.Close()
+
+	if resp.StatusCode != http.StatusMultiStatus {
+		return nil, fmt.Errorf("%s %s failed: %s", method, endpoint, resp.Status)
+	}
+
+	body, err := io.ReadAll(resp.Body)
+	if err != nil {
+		return nil, fmt.Errorf("error reading response body: %w", err)
+	}
+
+	var ms Multistatus
+	if err := xml.Unmarshal(body, &ms); err != nil {
+		return nil, fmt.Errorf("error unmarshalling response: %w", err)
+	}
+
+	return &ms, nil
 }

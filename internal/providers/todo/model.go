@@ -14,3 +14,9 @@ type Task struct {
 	Notes         string    `json:"notes"`
 	ScheduledDate time.Time `json:"scheduled_date"`
 }
+
+type Snapshot struct {
+	Projects  []Project `json:"projects"`
+	FetchedAt time.Time `json:"fetchedAt"`
+	Stale     bool      `json:"stale"`
+}

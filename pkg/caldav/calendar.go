@@ -1,6 +1,7 @@
 package caldav
 
 import (
+	"context"
 	"fmt"
 	"net/url"
 	"strings"
@@ -13,7 +14,7 @@ type Calendar struct {
 	Events []Event
 }
 
-func (c *Client) DiscoverCalendars() ([]Calendar, error) {
+func (c *Client) DiscoverCalendars(ctx context.Context) ([]Calendar, error) {
 	xmlPayload := `<?xml version="1.0" encoding="utf-8" ?>
 	<propfind xmlns="DAV:"
          xmlns:C="urn:ietf:params:xml:ns:caldav"
@@ -25,9 +26,9 @@ func (c *Client) DiscoverCalendars() ([]Calendar, error) {
          </prop>
      </propfind>`
 
-	ms, err := c.sendAndDecodeRequest("PROPFIND", c.calendarHomeURL.String(), "1", xmlPayload)
+	ms, err := c.sendAndDecodeRequest(ctx, "PROPFIND", c.calendarHomeURL.String(), "1", xmlPayload)
 	if err != nil {
-		return nil, fmt.Errorf("error executing request: %v", err)
+		return nil, fmt.Errorf("error executing request: %w", err)
 	}
 
 	var calendars []Calendar
