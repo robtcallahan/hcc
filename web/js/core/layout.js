@@ -35,6 +35,8 @@ function createWidget(widget) {
         `${widget.row} / span ${widget.height}`;
 
     element.textContent = widget.title;
+    element.style.color = "var(--color-accent)";
+
 
     return element;
 }

@@ -27,6 +27,7 @@ export function mount(element, config) {
     function render(snapshot) {
         projectsEl.replaceChildren();
 
+        snapshot.projects.sort((a, b) => b.name.localeCompare(a.name));
         for (const project of snapshot.projects) {
             const section = document.createElement("section");
             section.className = "todo-project";

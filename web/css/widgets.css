@@ -38,6 +38,7 @@
 .clock-analog-date {
     display: flex;
     justify-content: center;
+    color: var(--color-accent);
 }
 
 /* Calendar Widget */
@@ -51,9 +52,9 @@
 
 .calendar-month {
     text-align: left;
-    margin-bottom: 12px;
+    margin-bottom: 8px;
     flex-shrink: 0;
-    color: var(--color-text-muted);
+    color: var(--color-accent);
     font-weight: 500;
 }
 
@@ -81,6 +82,7 @@
     text-align: center;
     padding: 6px;
     font-weight: normal;
+    color: var(--color-text-muted);
 }
 
 .calendar-month-view td {
@@ -89,7 +91,6 @@
     padding: 8px;
     font-weight: normal;
     font-size: 14px;
-    /*height: 55px;*/
     border: 1px solid var(--color-border);
     border-radius: 6px;
 }
@@ -100,13 +101,14 @@ td.calendar-month-view-today {
 }
 
 .calendar-event {
-    font-size: 11px;
+    font-size: 10px;
     padding: 2px 4px;
     margin-top: 4px;
     border-radius: 3px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+    color: var(--color-text-muted);
 }
 
 /* Today's Calendar Events */
@@ -119,7 +121,7 @@ td.calendar-month-view-today {
 }
 
 .calendar-today-header {
-    color: var(--color-text-muted);
+    color: var(--color-accent);
     font-weight: 500;
     white-space: nowrap;
     overflow: hidden;
@@ -129,6 +131,7 @@ td.calendar-month-view-today {
 .calendar-today-main > div {
     display: flex;
     align-items: baseline;
+    color: var(--color-text);
 }
 
 .calendar-today-event {
@@ -165,7 +168,7 @@ td.calendar-month-view-today {
 }
 
 .weather-location {
-    color: var(--color-text-muted);
+    color: var(--color-accent);
     font-weight: 500;
 }
 
@@ -180,6 +183,7 @@ td.calendar-month-view-today {
     font-weight: 300;
     font-variant-numeric: tabular-nums;
     line-height: 1.1;
+    color: var(--color-text);
 }
 
 .weather-high-low {
@@ -270,7 +274,7 @@ td.calendar-month-view-today {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
+    gap: 16px;
     flex-shrink: 0;
     color: var(--color-text-muted);
     font-weight: 500;
@@ -278,6 +282,7 @@ td.calendar-month-view-today {
 
 .todo-title {
     font-weight: 500;
+    color: var(--color-accent);
 }
 
 .todo-projects {
@@ -355,7 +360,7 @@ td.calendar-month-view-today {
 }
 
 .qotd-header {
-    color: var(--color-text-muted);
+    color: var(--color-accent);
     font-weight: 500;
     margin-bottom: 20px;
 }
@@ -370,11 +375,10 @@ td.calendar-month-view-today {
 
 .qotd-quote {
     font-size: 14px;
-    /*padding: 2px 4px;*/
-    /*margin-top: 4px;*/
     white-space: wrap;
     overflow: auto;
     text-overflow: ellipsis;
+    color: var(--color-text-muted);
 }
 
 .qotd-author {
@@ -388,4 +392,37 @@ td.calendar-month-view-today {
     margin-top: 20px;
     width: 80px;
     height: auto;
+}
+
+/* New widget */
+.news {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 20px;
+    height: 100%;
+}
+
+.news-column {
+    min-width: 0;
+    overflow: hidden;
+}
+
+.news-category {
+    /*font-weight: bold;*/
+    border-bottom: 1px solid var(--color-border);
+    padding-bottom: 6px;
+    margin-bottom: 8px;
+    color: var(--color-accent);
+}
+
+.news-headline {
+    color: var(--color-text-muted);
+    margin-bottom: 8px;
+}
+
+.news-description {
+    font-size: 14px;
+    line-height: 1.4;
+    color: var(--color-text-muted);
 }

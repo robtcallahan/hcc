@@ -6,20 +6,15 @@ export function mount(element, config) {
         </div>
     `;
 
-    const heading = element.querySelector('.calendar-today-header');
+    const header = element.querySelector('.calendar-today-header');
     const main = element.querySelector('.calendar-today-main');
 
     const headerSpan = document.createElement('span');
-    heading.appendChild(headerSpan);
+    headerSpan.textContent = "Today's Events";
+    header.appendChild(headerSpan);
 
     refreshToday();
     const intervalId = setInterval(refreshToday, 5 * 60 * 1000);
-
-    return {
-        destroy() {
-            clearInterval(intervalId);
-        }
-    };
 
     function renderTodaysEvents(calendars, now) {
         const year = now.getFullYear();
@@ -69,7 +64,6 @@ export function mount(element, config) {
 
     async function refreshToday() {
         const now = new Date();
-        headerSpan.textContent = `Today ${now.toLocaleDateString()}`;
 
         try {
             const response = await fetch('/api/calendar');
@@ -84,4 +78,10 @@ export function mount(element, config) {
             console.error('Calendar refresh failed:', err);
         }
     }
+
+    return {
+        destroy() {
+            clearInterval(intervalId);
+        }
+    };
 }

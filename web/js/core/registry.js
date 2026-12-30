@@ -4,9 +4,10 @@ const registry = new Map([
     ["weather", () => import("../widgets/weather.js")],
     ["weather-daily", () => import("../widgets/weather-daily.js")],
     ["calendar", () => import("../widgets/calendar.js")],
-    ["calendar-today", () => import("../widgets/calendar-today.js?v=2")],
-    ["todo", () => import("../widgets/todo.js")],
-    ["qotd", () => import("../widgets/quote-of-the-day.js")]
+    ["calendar-today", () => import("../widgets/calendar-today.js?v=1")],
+    ["todo", () => import("../widgets/todo.js?v=1")],
+    ["qotd", () => import("../widgets/quote-of-the-day.js")],
+    ["news", () => import("../widgets/news.js")]
 ]);
 
 export async function mountWidget(element, config) {

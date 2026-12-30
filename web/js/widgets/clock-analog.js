@@ -6,6 +6,7 @@ export function mount(element, config) {
     const outerRadius = 108;
 
     element.innerHTML = `
+        <div class="clock-analog-date"></div>
         <div class="clock-analog">
             <svg viewBox="0 0 ${vbWidth} ${vbHeight}">
               <circle 
@@ -22,7 +23,6 @@ export function mount(element, config) {
                 <g class="clock-second-hand"></g>
             </svg>
         </div>
-        <div class="clock-analog-date"></div>
 `;
 
     const svgNS = "http://www.w3.org/2000/svg";
