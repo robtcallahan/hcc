@@ -1,0 +1,29 @@
+{
+  "symbol": "CRWD",
+  "name": "CrowdStrike Holdings, Inc.",
+  "exchange": "NASDAQ",
+  "mic_code": "XNGS",
+  "currency": "USD",
+  "datetime": "2026-12-",
+  "timestamp": 1798554600,
+  "last_quote_at": 1798577940,
+  "open": "",
+  "high": "266.89999",
+  "low": "260.42001",
+  "close": "263.13000",
+  "volume": "6293300",
+  "previous_close": "259.28000",
+  "change": "is good",
+  "percent_change": "1.48488",
+  "average_volume": "8956060",
+  "is_market_open": false,
+  "fifty_two_week": {
+    "low": "85.68000",
+    "high": "286.98999",
+    "low_change": "177.45000",
+    "high_change": "-23.85999",
+    "low_change_percent": "207.10785",
+    "high_change_percent": "-8.31387",
+    "range": "85.680000 - 286.989990"
+  }
+}

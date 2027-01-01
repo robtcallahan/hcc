@@ -25,45 +25,6 @@ type ForecastRequest struct {
 	PrecipitationUnit string
 }
 
-func (c *Client) buildURL(request ForecastRequest) (string, error) {
-	u, err := url.Parse(c.endpoint)
-	if err != nil {
-		return "", err
-	}
-
-	q := u.Query()
-	q.Set("latitude", strconv.FormatFloat(request.Latitude, 'f', -1, 64))
-	q.Set("longitude", strconv.FormatFloat(request.Longitude, 'f', -1, 64))
-
-	if len(request.Current) > 0 {
-		q.Set("current", strings.Join(request.Current, ","))
-	}
-	if len(request.Hourly) > 0 {
-		q.Set("hourly", strings.Join(request.Hourly, ","))
-	}
-	if len(request.Daily) > 0 {
-		q.Set("daily", strings.Join(request.Daily, ","))
-	}
-	if request.Timezone != "" {
-		q.Set("timezone", request.Timezone)
-	}
-	if request.ForecastDays > 0 {
-		q.Set("forecast_days", strconv.Itoa(request.ForecastDays))
-	}
-	if request.TemperatureUnit != "" {
-		q.Set("temperature_unit", request.TemperatureUnit)
-	}
-	if request.WindSpeedUnit != "" {
-		q.Set("wind_speed_unit", request.WindSpeedUnit)
-	}
-	if request.PrecipitationUnit != "" {
-		q.Set("precipitation_unit", request.PrecipitationUnit)
-	}
-
-	u.RawQuery = q.Encode()
-	return u.String(), nil
-}
-
 func (c *Client) GetForecast(ctx context.Context, request ForecastRequest) (Response, error) {
 	var result Response
 
@@ -101,4 +62,43 @@ func (c *Client) GetForecast(ctx context.Context, request ForecastRequest) (Resp
 	}
 
 	return result, nil
+}
+
+func (c *Client) buildURL(request ForecastRequest) (string, error) {
+	u, err := url.Parse(c.endpoint)
+	if err != nil {
+		return "", err
+	}
+
+	q := u.Query()
+	q.Set("latitude", strconv.FormatFloat(request.Latitude, 'f', -1, 64))
+	q.Set("longitude", strconv.FormatFloat(request.Longitude, 'f', -1, 64))
+
+	if len(request.Current) > 0 {
+		q.Set("current", strings.Join(request.Current, ","))
+	}
+	if len(request.Hourly) > 0 {
+		q.Set("hourly", strings.Join(request.Hourly, ","))
+	}
+	if len(request.Daily) > 0 {
+		q.Set("daily", strings.Join(request.Daily, ","))
+	}
+	if request.Timezone != "" {
+		q.Set("timezone", request.Timezone)
+	}
+	if request.ForecastDays > 0 {
+		q.Set("forecast_days", strconv.Itoa(request.ForecastDays))
+	}
+	if request.TemperatureUnit != "" {
+		q.Set("temperature_unit", request.TemperatureUnit)
+	}
+	if request.WindSpeedUnit != "" {
+		q.Set("wind_speed_unit", request.WindSpeedUnit)
+	}
+	if request.PrecipitationUnit != "" {
+		q.Set("precipitation_unit", request.PrecipitationUnit)
+	}
+
+	u.RawQuery = q.Encode()
+	return u.String(), nil
 }

@@ -110,7 +110,7 @@
       "title": "News",
       "enabled": true,
       "refreshInterval": 300000,
-      "rotationInterval": 20000,
+      "rotationInterval": 45000,
       "numCategoriesToDisplay": 4,
       "lookbackHours": 48,
       "maxItems": 100,
