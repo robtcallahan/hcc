@@ -17,11 +17,11 @@ export function mount(element, config) {
                 <div class="weather-high-low">
                     <div class="weather-high">
                         <span class="weather-arrow">↑</span>
-                        <span>58°</span>
+                        <span class="weather-high-temp">58°</span>
                     </div>
                     <div class="weather-low">
                         <span class="weather-arrow">↓</span>
-                        <span>35°</span>
+                        <span class="weather-low-temp">35°</span>
                     </div>
                 </div>
             
@@ -53,6 +53,8 @@ export function mount(element, config) {
     const location = element.querySelector(".weather-location");
     const temperature = element.querySelector(".weather-temperature");
     const condition = element.querySelector(".weather-condition");
+    const high_temp = element.querySelector(".weather-high-temp");
+    const low_temp = element.querySelector(".weather-low-temp");
     const icon = element.querySelector(".weather-icon");
     const humidity = element.querySelector(".weather-humidity");
     const wind = element.querySelector(".weather-wind");
@@ -73,6 +75,14 @@ export function mount(element, config) {
 
         condition.textContent = current.weather_condition
             ?.replaceAll("_", " ") ?? "Unknown";
+
+        high_temp.textContent = current.weather_condition == null
+            ? "--"
+            : `${today.high_temperature}°F`;
+
+        low_temp.textContent = current.weather_condition == null
+            ? "--"
+            : `${today.low_temperature}°F`;
 
         humidity.textContent = current.relative_humidity == null
             ? "--"

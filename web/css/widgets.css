@@ -43,6 +43,10 @@
 
 /* Calendar Widget */
 
+.widget[data-type="calendar"] {
+    scrollbar-width: none;
+}
+
 .calendar {
     display: flex;
     flex-direction: column;
